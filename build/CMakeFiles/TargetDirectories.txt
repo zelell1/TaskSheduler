@@ -1,0 +1,5 @@
+/Users/daniillazimov/OP/labwork9-zelell1/build/CMakeFiles/edit_cache.dir
+/Users/daniillazimov/OP/labwork9-zelell1/build/CMakeFiles/rebuild_cache.dir
+/Users/daniillazimov/OP/labwork9-zelell1/build/bin/CMakeFiles/labwork9.dir
+/Users/daniillazimov/OP/labwork9-zelell1/build/bin/CMakeFiles/edit_cache.dir
+/Users/daniillazimov/OP/labwork9-zelell1/build/bin/CMakeFiles/rebuild_cache.dir
