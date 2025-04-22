@@ -3,12 +3,14 @@
 #include "any.h"
 #include "arg_handler.h"
 #include "call_func.h"
+#include "is_same.h"
 #include <memory>
 
 class ITask {
+public:
     virtual ~ITask() = default;
     virtual void Execute() = 0;
-    virtual any GetResult() = 0;
+    virtual const any& GetResult() = 0;
     virtual bool IsExecuted() = 0;
 };
 
@@ -21,7 +23,9 @@ public:
     args_(std::forward<Args>(args)...) {};
 
     void Execute() override {
-        result_ = std::make_shared<any>(call(func_, args_));
+        auto temp = call(func_, args_);
+        // забанить void
+        result_ = std::make_shared<any>(temp);
         is_executed_ = true;
     } 
 
@@ -29,7 +33,7 @@ public:
         return is_executed_;
     }
 
-    any GetResult() override {
+    const any& GetResult() override {
         return *result_;
     }
 

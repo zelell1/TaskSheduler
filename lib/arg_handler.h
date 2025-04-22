@@ -31,8 +31,6 @@ private:
     friend decltype(auto) get(arg_handler<Types...>&);
 
 public:
-    arg_handler(const Head& head, const Tail&... tail) : head_(head), tail_(tail...) {}
-
     arg_handler(Head&& head, Tail&&... tail) : head_(std::forward<Head>(head)), tail_(std::forward<Tail>(tail)...) {}
 };
 

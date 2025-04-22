@@ -1,6 +1,6 @@
 #pragma once
-#include "arg_handler.h"
 
+#include "arg_handler.h"
 
 template <typename Func>
 decltype(auto) invoke(Func&& func) {
@@ -12,14 +12,19 @@ decltype(auto) invoke(Func&& func, Args&&... args) {
     return std::forward<Func>(func)(std::forward<Args>(args)...);
 }
 
-template <typename Type, typename Class , typename... Args, typename Obj>
-decltype(auto) invoke(Type (Class::*func)(Args...), Obj&& obj, Args&&... args) {
+template <typename Type, typename Class, typename Obj, typename... Args>
+decltype(auto) invoke(Type Class::*func, Obj&& obj, Args&&... args) {
     return (std::forward<Obj>(obj).*func)(std::forward<Args>(args)...);
 }
 
-template <typename Type, typename Class , typename... Args, typename Obj>
-decltype(auto) invoke(Type (Class::*func)(Args...) const, Obj&& obj, Args&&... args) {
-    return (std::forward<Obj>(obj).*func)(std::forward<Args>(args)...);
+template <typename Type, typename Class, typename Obj>
+decltype(auto) invoke(Type Class::*field, Obj&& obj) {
+    return std::forward<Obj>(obj).*field;
+}
+
+template <typename Type, typename Class, typename Obj>
+decltype(auto) invoke(Type Class::*field, Obj* obj) {
+    return (*obj).*field;
 }
 
 template <typename Func, typename... Args, size_t... Ind>
