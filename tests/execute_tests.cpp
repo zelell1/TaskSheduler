@@ -452,7 +452,8 @@ TEST(TaskShedulerTestSuit, MultipleDependenciesTest) {
     auto id2 = scheduler.add([] { return 20; });     
     auto id3 = scheduler.add([] { return 30; });
     auto id4 = scheduler.add([] { return 40; });
-    auto id5 = scheduler.add([](int a, int b, int c) { return a + b + c; }, scheduler.getFutureResult<int>(id1), scheduler.getFutureResult<int>(id2), scheduler.getFutureResult<int>(id3));
+    auto id5 = scheduler.add([](int a, int b, int c) { return a + b + c; }, scheduler.getFutureResult<int>(id1), 
+    scheduler.getFutureResult<int>(id2), scheduler.getFutureResult<int>(id3));
     auto id6 = scheduler.add([](int a, int b) { return a * b; }, scheduler.getFutureResult<int>(id2), scheduler.getFutureResult<int>(id4));
     auto id7 = scheduler.add([](int a, int b) { return a + b; }, scheduler.getFutureResult<int>(id5), scheduler.getFutureResult<int>(id6));
     auto id8 = scheduler.add(&State::addX, state);           
@@ -460,7 +461,8 @@ TEST(TaskShedulerTestSuit, MultipleDependenciesTest) {
     auto id10 = scheduler.add([&] { return state.get(); });  
     auto id11 = scheduler.add([](int a, int b) { return a + b; }, scheduler.getFutureResult<int>(id7), scheduler.getFutureResult<int>(id10));
     auto id12 = scheduler.add([](float a, float b) { return a / b; }, 100.0f, scheduler.getFutureResult<int>(id11));
-    auto id13 = scheduler.add([](int a, int b, int c) { return a + b - c; }, scheduler.getFutureResult<int>(id5), scheduler.getFutureResult<int>(id6), scheduler.getFutureResult<int>(id7));
+    auto id13 = scheduler.add([](int a, int b, int c) { return a + b - c; }, scheduler.getFutureResult<int>(id5), 
+    scheduler.getFutureResult<int>(id6), scheduler.getFutureResult<int>(id7));
 
     scheduler.executeAll();
 

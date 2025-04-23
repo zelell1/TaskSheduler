@@ -2,7 +2,6 @@
 
 #include "scheduler.h"
 #include "is_same.h"
-#include <optional>
 
 struct AddNumber {
     float add(float a) const {
