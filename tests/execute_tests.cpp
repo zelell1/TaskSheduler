@@ -201,12 +201,12 @@ TEST(TaskShedulerTestSuit, CustomTypes) {
 TEST(TaskShedulerTestSuit, DataTransformationChain) {
     TTaskScheduler scheduler;
     
-    auto task1 = scheduler.add([] { return std::string("hello"); });
-    auto task2 = scheduler.add([](std::string s) { std::transform(s.begin(), s.end(), s.begin(), ::toupper); return s;},
-     scheduler.getFutureResult<std::string>(task1));
-    auto task3 = scheduler.add([](std::string s) { return s + " WORLD"; }, scheduler.getFutureResult<std::string>(task2));
+    auto id1 = scheduler.add([] { return std::string("hello"); });
+    auto id2 = scheduler.add([](std::string s) { std::transform(s.begin(), s.end(), s.begin(), ::toupper); return s;},
+     scheduler.getFutureResult<std::string>(id1));
+    auto id3 = scheduler.add([](std::string s) { return s + " WORLD"; }, scheduler.getFutureResult<std::string>(id2));
     scheduler.executeAll();
-    EXPECT_EQ(scheduler.getResult<std::string>(task3), "HELLO WORLD");
+    EXPECT_EQ(scheduler.getResult<std::string>(id3), "HELLO WORLD");
 }
 
 TEST(TaskShedulerTestSuit, TaskThrowsException) {
