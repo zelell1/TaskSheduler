@@ -44,14 +44,9 @@ struct Calculator {
 TEST(TaskShedulerTestSuit, ReferenceTest) {
     TTaskScheduler scheduler;
     Calculator calc;
-
-    auto task1 = scheduler.add(&Calculator::AccessValue, &calc);
-    auto task2 = scheduler.add(
-        [](int& ref) { ref += 15; return ref; },
-        scheduler.getFutureResult<int&>(task1)
-    );
-
-    ASSERT_EQ(scheduler.getResult<int&>(task2), 25);
+    auto id1 = scheduler.add(&Calculator::AccessValue, &calc);
+    auto id2 = scheduler.add([](int& ref) { ref += 15; return ref; }, scheduler.getFutureResult<int&>(id1));
+    ASSERT_EQ(scheduler.getResult<int&>(id2), 25);
 }
 
 
@@ -124,10 +119,7 @@ TEST(TaskShedulerTestSuit, DependentTaskCallCount) {
     TTaskScheduler scheduler;
     int provider_calls = 0;
 
-    auto id1 = scheduler.add([&provider_calls]() {
-        ++provider_calls;
-        return 5;
-    });
+    auto id1 = scheduler.add([&provider_calls]() {++provider_calls; return 5;});
 
     auto id2 = scheduler.add([](int x) {return x * 3;}, scheduler.getFutureResult<int>(id1));
     EXPECT_EQ(provider_calls, 0);
@@ -211,9 +203,7 @@ TEST(TaskShedulerTestSuit, DataTransformationChain) {
 
 TEST(TaskShedulerTestSuit, TaskThrowsException) {
     TTaskScheduler scheduler;
-    auto throwing_task = scheduler.add([]() -> int {
-        throw std::runtime_error("Task failed!");
-    });
+    auto throwing_task = scheduler.add([]() -> int {throw std::runtime_error("Task failed!");});
     EXPECT_THROW(scheduler.executeAll(), std::runtime_error);
 }
 
