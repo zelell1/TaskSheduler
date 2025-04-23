@@ -11,28 +11,9 @@ struct AddNumber {
 
     float number;
 };
-// int main() {
-//         float x = 3.0;
-//         float y = 4.0;
-
-//         TTaskScheduler scheduler;
-
-//         auto id1 = scheduler.add([](float v) { return v * v; }, x);  // x^2
-//         auto id2 = scheduler.add([](float v) { return v * v; }, y);  // y^2
-//         auto id3 = scheduler.add([](float a, float b) { return a + b; },
-//                                 scheduler.getFutureResult<float>(id1),
-//                                 scheduler.getFutureResult<float>(id2)); // x^2 + y^2
-//         auto id4 = scheduler.add([](float sum) { return std::sqrt(sum); },
-//                                 scheduler.getFutureResult<float>(id3)); // sqrt(x^2 + y^2)
-
-        
-//    std::cout << scheduler.getResult<float&>(id4);
-//     return 0;
-// }
-
 
 int main(int argc, char** argv) {
-    // std::cout << 1;
+
     float a = 1;
     float b = -2;
     float c = 0;
@@ -62,3 +43,6 @@ int main(int argc, char** argv) {
     std::cout << "x3 = " << scheduler.getResult<float>(id7) << std::endl;
     return 0;
 }
+
+
+

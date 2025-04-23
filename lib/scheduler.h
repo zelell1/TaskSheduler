@@ -42,12 +42,15 @@ public:
     template <typename U>
     DeferredStorage<U> getFutureResult(size_t prev_task_id) {
         if (curr_task_id_ <= prev_task_id) {
-            throw;
+            throw std::out_of_range("");
         }
         correct_adj_size(curr_task_id_);
         tasks_adj_[curr_task_id_].push_back(prev_task_id);
         return DeferredStorage<U>(tasks_[prev_task_id]);
     }
+
+    template <>
+    DeferredStorage<void> getFutureResult(size_t prev_task_id) = delete;
 
     void executeAll() {
         std::vector<bool> visited(tasks_.size(), false);;
@@ -59,11 +62,17 @@ public:
     }
 
     template <typename U>
-    auto getResult(size_t task_id) {
+    U getResult(size_t task_id) {
+        if (task_id > curr_task_id_) {
+            throw std::out_of_range("");
+        }
         std::vector<bool> visited(tasks_.size(), false); 
         dfs(task_id, visited);
         return  any_cast<U>(tasks_[task_id]->GetResult());;
-    }
+    }   
+
+    template <>
+    void getResult(size_t) = delete;
 
     void dfs(size_t task_id, std::vector<bool>& visited) {
         visited[task_id] = true;

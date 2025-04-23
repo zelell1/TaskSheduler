@@ -1,7 +1,5 @@
 #pragma once
 
-#include <cstddef>
-
 template <size_t... Ind>
 struct index_sequence {};
 
@@ -31,7 +29,13 @@ private:
     friend decltype(auto) get(arg_handler<Types...>&);
 
 public:
-    arg_handler(Head&& head, Tail&&... tail) : head_(std::forward<Head>(head)), tail_(std::forward<Tail>(tail)...) {}
+    template<class OHead, class... OTail>
+    arg_handler(OHead&& head, OTail&&... tail) : head_(std::forward<OHead>(head)), tail_(std::forward<OTail>(tail)...) {};
+
+    arg_handler(arg_handler const&) = default;
+    arg_handler(arg_handler&&) noexcept = default;
+    arg_handler& operator=(arg_handler const&) = default;
+    arg_handler& operator=(arg_handler&&) noexcept = default;
 };
 
 template <>

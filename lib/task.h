@@ -23,9 +23,11 @@ public:
     args_(std::forward<Args>(args)...) {};
 
     void Execute() override {
-        auto temp = call(func_, args_);
-        // забанить void
-        result_ = std::make_shared<any>(temp);
+        if constexpr (is_same_v<decltype(call(func_, args_)), void>) {
+            call(func_, args_);
+        } else {
+            result_ = std::make_shared<any>(call(func_, args_));
+        }
         is_executed_ = true;
     } 
 
