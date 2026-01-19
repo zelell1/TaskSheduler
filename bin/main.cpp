@@ -1,6 +1,7 @@
 #include <iostream>
 
 #include "scheduler.h"
+#include "is_same.h"
 
 struct AddNumber {
     float add(float a) const {
@@ -11,6 +12,7 @@ struct AddNumber {
 };
 
 int main(int argc, char** argv) {
+
     float a = 1;
     float b = -2;
     float c = 0;
@@ -19,7 +21,6 @@ int main(int argc, char** argv) {
     };
 
     TTaskScheduler scheduler;
-
     auto id1 = scheduler.add([](float a, float c) {return -4 * a * c;}, a, c);
 
     auto id2 = scheduler.add([](float b, float v) {return b * b + v;}, b, scheduler.getFutureResult<float>(id1));
@@ -39,6 +40,8 @@ int main(int argc, char** argv) {
     std::cout << "x1 = " << scheduler.getResult<float>(id5) << std::endl;
     std::cout << "x2 = " << scheduler.getResult<float>(id6) << std::endl;
     std::cout << "x3 = " << scheduler.getResult<float>(id7) << std::endl;
-
     return 0;
 }
+
+
+
